@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sundhar A | AI Engineer Portfolio</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background:linear-gradient(135deg,#050816,#0f172a,#1e1b4b);
+            background-size:400% 400%;
+            animation:bgmove 12s ease infinite;
+            color:white;
+            line-height:1.6;
+        }
+
+        @keyframes bgmove{
+        0%{
+            background-position:0% 50%;
+        }
+        50%{
+            background-position:100% 50%;
+        }
+        100%{
+            background-position:0% 50%;
+        }
+        }
+
+        header{
+            position:fixed;
+            top:0;
+            width:100%;
+            z-index:1000;
+            backdrop-filter:blur(12px);
+            background:rgba(0,0,0,.35);
+            color:white;
+            padding:20px 10%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+            color:#00E5FF;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            transition:.3s;
+        }
+
+        nav a:hover{
+            color:#00E5FF;
+        }
+
+        .hero{
+            min-height:90vh;
+            padding:120px 10% 80px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .hero-text{
+            flex:1;
+            position:relative;
+            z-index:1;
+        }
+
+        .hero-text h1{
+            font-size:60px;
+        }
+
+        .hero-text h3{
+            color:#00E5FF;
+            margin:15px 0;
+        }
+
+        .hero-text p{
+            max-width:650px;
+            color:#d1d5db;
+        }
+
+        .gradient-text{
+            background:linear-gradient(90deg,#00E5FF,#915EFF,#00E5FF);
+            background-size:200%;
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            animation:glow 5s linear infinite;
+        }
+
+        @keyframes glow{
+            from{
+                background-position:0%;
+            }
+            to{
+                background-position:200%;
+            }
+        }
+
+        .btn{
+            display:inline-block;
+            background:#00E5FF;
+            color:black;
+            padding:12px 25px;
+            border-radius:30px;
+            text-decoration:none;
+            margin-top:25px;
+            font-weight:bold;
+            transition:.4s;
+        }
+
+        .btn:hover{
+            transform:translateY(-3px);
+            box-shadow:
+            0 0 20px #00E5FF;
+        }
+
+        .hero-image{
+            position:relative;
+            z-index:1;
+        }
+
+        .hero-image img{
+            width:280px;
+            border-radius:50%;
+            border:5px solid #00E5FF;
+            box-shadow:
+            0 0 35px #00E5FF;
+        }
+
+        #particles-js{
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            z-index:0;
+        }
+
+        section{
+            padding:80px 10%;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:50px;
+            font-size:40px;
+            color:#00E5FF;
+            position:relative;
+        }
+
+        .section-title::after{
+            content:"";
+            width:80px;
+            height:4px;
+            background:#00E5FF;
+            position:absolute;
+            bottom:-10px;
+            left:50%;
+            transform:translateX(-50%);
+        }
+
+        .about{
+            text-align:center;
+            color:#d1d5db;
+        }
+
+        .skills-container{
+            display:grid;
+            grid-template-columns:
+            repeat(auto-fit,minmax(200px,1fr));
+            gap:20px;
+        }
+
+        .skill{
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(10px);
+            border:1px solid rgba(255,255,255,0.1);
+            padding:20px;
+            text-align:center;
+            border-radius:15px;
+            transition:.4s;
+        }
+
+        .skill:hover{
+            transform:translateY(-8px);
+            box-shadow:
+            0 0 20px #00E5FF;
+        }
+
+        .stats{
+            display:flex;
+            justify-content:center;
+            gap:25px;
+            flex-wrap:wrap;
+        }
+
+        .stat{
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(10px);
+            border:1px solid rgba(255,255,255,0.1);
+            padding:25px;
+            border-radius:20px;
+            min-width:220px;
+            text-align:center;
+        }
+
+        .stat h1{
+            color:#00E5FF;
+            margin-bottom:10px;
+        }
+
+        .projects{
+            display:grid;
+            grid-template-columns:
+            repeat(auto-fit,minmax(320px,1fr));
+            gap:25px;
+        }
+
+        .project-card{
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(15px);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:20px;
+            transition:.4s;
+        }
+
+        .project-card:hover{
+            transform:translateY(-10px);
+            box-shadow:
+            0 0 25px #00E5FF;
+        }
+
+        .project-content{
+            padding:25px;
+        }
+
+        .project-content h3{
+            color:#00E5FF;
+            margin-bottom:15px;
+        }
+
+        .contact{
+            text-align:center;
+        }
+
+        .contact p{
+            margin-bottom:10px;
+        }
+
+        .contact a{
+            color:#00E5FF;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .contact a:hover{
+            text-decoration:underline;
+        }
+
+        footer{
+            background:#020617;
+            color:white;
+            text-align:center;
+            padding:25px;
+        }
+
+        @media(max-width:768px){
+
+            .hero{
+                text-align:center;
+                justify-content:center;
+            }
+
+            .hero-image{
+                margin-top:40px;
+            }
+
+            .hero-text h1{
+                font-size:42px;
+            }
+            header{
+                flex-direction:column;
+                gap:10px;
+            }
+
+            nav a{
+                margin:0 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Sundhar A</div>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div id="particles-js"></div>
+    <div class="hero-text">
+        <h1 class="gradient-text">Hi, I'm Sundhar</h1>
+        <h3>AI Engineer | Data Science Enthusiast</h3>
+        <p>
+            Passionate AI Engineer with hands-on experience in Machine Learning,
+            Deep Learning, Computer Vision, and NLP. I enjoy building intelligent
+            applications that solve real-world problems using data.
+        </p>
+        <a href="Sundhar_A_Resume_ATS1.pdf" class="btn" target="_blank">
+            Download Resume
+        </a>
+    </div>
+    <div class="hero-image">
+        <img src="profile.jpeg" alt="Profile Image">
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about">
+        <p>
+            I am a Computer Science Engineering graduate with a strong interest
+            in Artificial Intelligence, Machine Learning, Deep Learning,
+            Computer Vision, and Data Analytics.
+
+            I have completed Data Science training and developed multiple
+            AI-powered projects using Python, TensorFlow, Keras, and Streamlit.
+        </p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-container">
+        <div class="skill">Python</div>
+        <div class="skill">NumPy</div>
+        <div class="skill">Pandas</div>
+        <div class="skill">Matplotlib</div>
+        <div class="skill">Stastics</div>
+        <div class="skill">Streamlit</div>
+        <div class="skill">Machine Learning</div>
+        <div class="skill">Deep Learning</div>
+        <div class="skill">SQL</div>
+        <div class="skill">Excel</div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Achievements</h2>
+    <div class="stats">
+        <div class="stat">
+            <h1>5+</h1>
+            <p>Projects</p>
+        </div>
+        <div class="stat">
+            <h1>9000+</h1>
+            <p>Images Processed</p>
+        </div>
+        <div class="stat">
+            <h1>50000+</h1>
+            <p>Reviews Analyzed</p>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects">
+        <div class="project-card">
+            <div class="project-content">
+                <h3>Real-Time Environmental Image Analyzer using CNN</h3>
+                <p>
+                    Developed a CNN-based image classification system capable
+                    of identifying environmental scenes such as forests,
+                    glaciers, mountains, streets, sea, and buildings.
+                </p>
+                <br>
+                <p>
+                    <strong>Tech Stack:</strong>
+                    Python, TensorFlow, Keras, CNN, Streamlit
+                </p>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="project-content">
+                <h3>AI-Driven Sentiment Detection for IMDB Reviews</h3>
+                <p>
+                    Built a sentiment analysis application using LSTM
+                    to classify movie reviews as positive or negative
+                    with real-time prediction capability.
+                </p>
+                <br>
+                <p>
+                    <strong>Tech Stack:</strong>
+                    Python, LSTM, TensorFlow, NLP, Streamlit
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <div class="contact">
+        <p>
+            E-mail :
+            <a href="asundhar2424@gmail.com" target="_blank">
+                asundhar2424@gmail.com
+            </a>
+        </p>
+        <br>
+        <p>
+            GitHub :
+            <a href="https://github.com/SUNDHAR2402" target="_blank">
+                https://github.com/SUNDHAR2402
+            </a>
+        </p>
+        <br>
+        <p>
+            LinkedIn :
+            <a href="https://www.linkedin.com/in/sundhar-a-2402s/" target="_blank">
+                https://www.linkedin.com/in/sundhar-a-2402s/
+            </a>
+        </p>
+    </div>
+</section>
+
+<footer>
+    © 2026 Sundhar A | AI Engineer Portfolio
+</footer>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<script>
+    particlesJS("particles-js",{
+        particles:{
+            number:{
+              value: 200
+            },
+            color:{
+              value: "#ffffff"
+            },
+            size:{
+              value: 2
+            },
+            move:{
+              speed: 1
+            },
+            line_linked:{
+              enable: false
+            }
+        }
+    });
+</script>
+
+</body>
+
+</html>
